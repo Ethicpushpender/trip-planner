@@ -1,0 +1,78 @@
+{
+  "trips": [
+    {
+      "id": "vrindavan-mathura",
+      "name": "Vrindavan and Mathura Yatra",
+      "description": "Weekend darshan trip for a devotee group.",
+      "values": { "destination": "Vrindavan", "startLocation": "Delhi", "tripType": "SPIRITUAL_TOUR", "days": 2, "participants": 25, "budgetTier": "BUDGET", "transportModes": ["BUS", "TEMPO_TRAVELLER"], "accommodationType": "ASHRAM_DHARAMSHALA", "foodPreference": "VEGETARIAN", "pace": "MODERATE", "specialRequirements": ["SPIRITUAL_ACTIVITIES", "ELDERLY_FRIENDLY"] }
+    },
+    {
+      "id": "haridwar-rishikesh",
+      "name": "Haridwar and Rishikesh Yatra",
+      "description": "Ganga aarti and ashram visits over three days.",
+      "values": { "destination": "Haridwar and Rishikesh", "startLocation": "Delhi", "tripType": "SPIRITUAL_TOUR", "days": 3, "participants": 30, "budgetTier": "STANDARD", "transportModes": ["BUS"], "accommodationType": "ASHRAM_DHARAMSHALA", "foodPreference": "VEGETARIAN", "pace": "RELAXED", "specialRequirements": ["SPIRITUAL_ACTIVITIES", "ELDERLY_FRIENDLY"] }
+    },
+    {
+      "id": "varanasi",
+      "name": "Kashi Darshan",
+      "description": "Varanasi temples and ghats by train.",
+      "values": { "destination": "Varanasi", "startLocation": "Delhi", "tripType": "SPIRITUAL_TOUR", "days": 3, "participants": 20, "budgetTier": "STANDARD", "transportModes": ["TRAIN"], "accommodationType": "STANDARD_HOTEL", "foodPreference": "VEGETARIAN", "pace": "MODERATE", "specialRequirements": ["SPIRITUAL_ACTIVITIES"] }
+    },
+    {
+      "id": "ayodhya",
+      "name": "Ayodhya Darshan",
+      "description": "Two-day temple visit for families.",
+      "values": { "destination": "Ayodhya", "startLocation": "Lucknow", "tripType": "SPIRITUAL_TOUR", "days": 2, "participants": 25, "budgetTier": "BUDGET", "transportModes": ["BUS"], "accommodationType": "ASHRAM_DHARAMSHALA", "foodPreference": "VEGETARIAN", "pace": "RELAXED", "specialRequirements": ["SPIRITUAL_ACTIVITIES", "ELDERLY_FRIENDLY", "CHILD_FRIENDLY"] }
+    },
+    {
+      "id": "corporate-retreat",
+      "name": "Corporate Offsite Retreat",
+      "description": "Team offsite with sessions and leisure time.",
+      "values": { "destination": "Jim Corbett", "startLocation": "Delhi", "tripType": "CORPORATE_RETREAT", "days": 3, "participants": 40, "budgetTier": "PREMIUM", "transportModes": ["BUS"], "accommodationType": "RESORT", "foodPreference": "GENERAL", "pace": "RELAXED", "specialRequirements": [] }
+    },
+    {
+      "id": "family-outing",
+      "name": "Family Weekend Outing",
+      "description": "Short, easy-paced trip for a joint family.",
+      "values": { "destination": "Jaipur", "startLocation": "Delhi", "tripType": "FAMILY_TRIP", "days": 2, "participants": 12, "budgetTier": "STANDARD", "transportModes": ["TEMPO_TRAVELLER"], "accommodationType": "STANDARD_HOTEL", "foodPreference": "VEGETARIAN", "pace": "RELAXED", "specialRequirements": ["ELDERLY_FRIENDLY", "CHILD_FRIENDLY"] }
+    }
+  ],
+  "events": [
+    {
+      "id": "satsang",
+      "name": "Satsang and Kirtan Evening",
+      "description": "Kirtan, discourse and prasadam.",
+      "values": { "eventType": "SPIRITUAL_GATHERING", "attendees": 150, "durationHours": 4, "startTime": "17:00" }
+    },
+    {
+      "id": "festival",
+      "name": "Janmashtami Celebration",
+      "description": "Festival programme with abhishek and cultural items.",
+      "values": { "eventType": "RELIGIOUS_FESTIVAL", "attendees": 300, "durationHours": 6, "startTime": "18:00" }
+    },
+    {
+      "id": "seminar",
+      "name": "One-day Seminar",
+      "description": "Talks, a guest session and networking lunch.",
+      "values": { "eventType": "SEMINAR", "attendees": 100, "durationHours": 7, "startTime": "09:30" }
+    },
+    {
+      "id": "corporate-event",
+      "name": "Corporate Annual Meet",
+      "description": "Leadership address, awards and dinner.",
+      "values": { "eventType": "CORPORATE_EVENT", "attendees": 200, "durationHours": 5, "startTime": "16:00" }
+    },
+    {
+      "id": "family-celebration",
+      "name": "Family Celebration",
+      "description": "Anniversary or milestone gathering.",
+      "values": { "eventType": "FAMILY_CELEBRATION", "attendees": 80, "durationHours": 4, "startTime": "19:00" }
+    },
+    {
+      "id": "community-program",
+      "name": "Community Program",
+      "description": "Neighbourhood gathering with activities for all ages.",
+      "values": { "eventType": "COMMUNITY_PROGRAM", "attendees": 120, "durationHours": 3, "startTime": "10:00" }
+    }
+  ]
+}

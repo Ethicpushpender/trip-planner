@@ -1,0 +1,154 @@
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/600.css';
+@import '@fontsource/mukta/700.css';
+@import '@fontsource/yatra-one/400.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens. Palette comes from the subject: peacock (deep teal) for structure, marigold for the one
+  accent, kumkum red for overruns and warnings, tulsi green for confirmed things.
+  Type: Mukta (built for Devanagari + Latin, so Hindi invitations look right) and Yatra One for titles.
+*/
+:root {
+  --bg: #eef3f2;
+  --surface: #ffffff;
+  --sunken: #e3ebe9;
+  --text: #10272c;
+  --muted: #55696d;
+  --line: #cfdad8;
+  --brand: #12343b;
+  --brand-contrast: #ffffff;
+  --accent: #f2a007;
+  --accent-ink: #3a2500;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --ok: #2f7d4f;
+  --ok-soft: #e4f3ea;
+  --warn-soft: #fdf1d6;
+  --warn-ink: #7a4d00;
+}
+.dark {
+  --bg: #0a1b1f;
+  --surface: #112a30;
+  --sunken: #0d2227;
+  --text: #e6efee;
+  --muted: #9bb0b3;
+  --line: #24444b;
+  --brand: #7fd0c7;
+  --brand-contrast: #06201f;
+  --accent: #f5b53a;
+  --accent-ink: #2a1a00;
+  --danger: #ff8a80;
+  --danger-soft: #3b1a18;
+  --ok: #7fd49f;
+  --ok-soft: #153224;
+  --warn-soft: #3a2c0c;
+  --warn-ink: #f5cf7a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --font-sans: 'Mukta', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Yatra One', 'Mukta', system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body { @apply bg-bg text-text font-sans antialiased; font-size: 16px; line-height: 1.5; }
+  h1, h2 { @apply font-display; font-weight: 400; letter-spacing: 0.005em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  input, select, textarea, button { font: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-surface px-3.5 py-2 text-[15px] font-medium text-text transition-colors cursor-pointer;
+    min-height: 40px;
+  }
+  .btn:hover { @apply bg-sunken; }
+  .btn:disabled { @apply cursor-not-allowed opacity-55; }
+  .btn-primary { @apply border-transparent bg-brand text-brand-contrast; }
+  .btn-primary:hover { @apply bg-brand opacity-90; }
+  .btn-accent { @apply border-transparent bg-accent text-accent-ink font-semibold; }
+  .btn-accent:hover { @apply bg-accent opacity-90; }
+  .btn-danger { @apply border-transparent text-danger; }
+  .btn-danger:hover { @apply bg-danger-soft; }
+  .btn-quiet { @apply border-transparent bg-transparent; }
+  .btn-sm { @apply px-2.5 py-1 text-sm; min-height: 32px; }
+
+  .input {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-[15px] text-text;
+    min-height: 40px;
+  }
+  .input::placeholder { @apply text-muted opacity-70; }
+  .input:disabled { @apply bg-sunken; }
+  .input-sm { @apply px-2 py-1 text-sm; min-height: 32px; }
+
+  .card { @apply rounded-lg border border-line bg-surface; }
+  .label { @apply mb-1 block text-sm font-medium text-muted; }
+  .tag { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap; }
+  .tag-neutral { @apply bg-sunken text-muted; }
+  .tag-ok { @apply bg-ok-soft text-ok; }
+  .tag-warn { @apply bg-warn-soft text-warn-ink; }
+  .tag-danger { @apply bg-danger-soft text-danger; }
+  .tag-brand { @apply bg-brand text-brand-contrast; }
+
+  .table { @apply w-full border-collapse text-[15px]; }
+  .table th { @apply border-b border-line px-3 py-2 text-left text-sm font-semibold text-muted; }
+  .table td { @apply border-b border-line px-3 py-2 align-top; }
+  .num { @apply text-right tabular-nums; }
+}
+
+/* The itinerary "route": a dashed road with a marker at each stop. */
+.route { position: relative; }
+.route::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2px dashed var(--line);
+}
+.route-stop { position: relative; padding-left: 38px; }
+.route-dot {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--brand);
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+}
+.route-dot[data-kind='TRAVEL'] { background: var(--brand); color: var(--brand-contrast); }
+.route-dot[data-kind='MEAL'], .route-dot[data-kind='REST'] { border-color: var(--line); color: var(--muted); }
+.route-dot[data-flag='true'] { border-color: var(--accent); }
+
+@media print {
+  .no-print { display: none !important; }
+}

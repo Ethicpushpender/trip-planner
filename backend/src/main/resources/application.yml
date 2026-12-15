@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: trip-planner
+  autoconfigure:
+    # Logins are handled by AccountService with JWTs; the default in-memory user is not wanted.
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    # Default: embedded H2 file database (MySQL compatibility mode) so the app runs with zero setup.
+    # For MySQL set DB_URL=jdbc:mysql://localhost:3306/trip_planner plus DB_USERNAME / DB_PASSWORD.
+    url: ${DB_URL:jdbc:h2:file:./data/planner;MODE=MySQL;AUTO_SERVER=TRUE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: ${DB_DDL_AUTO:update}
+    open-in-view: true
+  jackson:
+    default-property-inclusion: non_null
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiry-hours: ${JWT_EXPIRY_HOURS:24}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ai:
+    # mock | anthropic. Falls back to mock (clearly labelled) when no API key is configured.
+    provider: ${LLM_PROVIDER:mock}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:claude-opus-5-5}
+    base-url: ${LLM_BASE_URL:}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:120}
+    max-tokens: ${LLM_MAX_TOKENS:16000}
+  travel:
+    # none | osrm (OpenStreetMap Nominatim + OSRM public demo servers; road distance only)
+    provider: ${TRAVEL_PROVIDER:none}
+logging:
+  level:
+    org.hibernate.orm.deprecation: error
